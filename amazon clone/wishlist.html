@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #f6f6f6;
+      font-family: Arial;
+    }
+
+    .wishlist-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: rgb(252, 251, 251);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .wishlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .remove-btn {
+      background-color: #ff4c4c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wishlist-container">
+    <h2>Your Wishlist ❤️</h2>
+    <div id="wishlist-items"></div>
+  </div>
+
+  <script>
+    const wishlistItemsContainer = document.getElementById("wishlist-items");
+    const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    if (wishlist.length === 0) {
+      wishlistItemsContainer.innerHTML = "<p>Your wishlist is empty.</p>";
+    } else {
+      wishlist.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.classList.add("wishlist-item");
+        div.innerHTML = `
+          <span>${item}</span>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        wishlistItemsContainer.appendChild(div);
+      });
+    }
+
+    function removeItem(index) {
+      wishlist.splice(index, 1);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      location.reload();
+    }
+  </script>
+</body>
+</html>
